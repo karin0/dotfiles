@@ -14,5 +14,5 @@ alias.rb=rebase --autosquash --autostash --committer-date-is-author-date -S
 alias.tidy=!git-clean.sh
 gpg.format=ssh
 gpg.ssh.allowedsignersfile=~/dotfiles/git/allowed_signers
-user.signingkey=~/.ssh/id_rsa_signing.pub
+user.signingkey=~/.ssh/id_mldsa44_ed25519_signing.pub
 commit.gpgsign=true
