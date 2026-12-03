@@ -60,7 +60,7 @@ quote-style = "preserve"
 # The rest of the tree predates the annotations strict mode asks for, so it is checked by ruff
 # alone until a file is next worked on.
 include = [
-    "bin/asm.py",
+    "bin/asm.py", "bin/asm_test.py",
     "bin/redact.py", "bin/redact_test.py",
     "bin/uv_python_upgrade.py", "bin/uv_python_upgrade_test.py",
 ]

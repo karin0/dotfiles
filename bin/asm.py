@@ -64,6 +64,9 @@ EXCLUDE_PATTERNS = frozenset(
     }
 )
 
+# A key file can have any name, so the name patterns above cannot catch every one.
+PRIVATE_KEY = re.compile(r'-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----')
+
 not_nt = os.name != 'nt'
 
 
@@ -96,6 +99,11 @@ def read_file(file: PurePath) -> Content:
         print('Binary file detected:', file, file=sys.stderr)
         text = None
         flags.append('binary')
+    else:
+        if PRIVATE_KEY.search(text):
+            print('Private key detected:', file, file=sys.stderr)
+            text = None
+            flags.append('private key')
 
     if not_nt and os.access(file, os.X_OK):
         flags.append('executable')
