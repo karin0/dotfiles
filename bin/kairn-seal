@@ -1,0 +1,6 @@
+#!/bin/bash
+# Seal the current session into a Cairn line using git's hook.kairn.command.
+set -euo pipefail
+hook=$(git config --get hook.kairn.command)
+read -ra cmd <<< "$hook"
+exec "${cmd[@]}" "$@"
