@@ -2,10 +2,6 @@
 
 . "$HERE"/path.sh
 
-if [ -v TERMUX_VERSION ] && in_path gpg-connect-agent; then
-  export SSH_AUTH_SOCK=$(gpgconf --list-dirs agent-ssh-socket)
-fi
-
 if in_path nvim; then
   export VISUAL=nvim EDITOR=nvim
 elif in_path vim; then
