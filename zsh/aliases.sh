@@ -32,12 +32,29 @@ _reload() {
 
 alias reload='_reload "${0#-}"'
 
+# The home directory is printed as ~ only on a terminal, since a quoted "$(pwd)" keeps the tilde
+# unexpanded.
 pwd() {
+	local out rc line
 	if [ -n "$1" ] && [[ "$1" != -* ]]; then
-		realpath "$@"
+		out=$(realpath "$@")
 	else
-		command pwd "$@"
+		out=$(command pwd "$@")
 	fi
+	rc=$?
+	[ -n "$out" ] || return $rc
+	if [ -t 1 ]; then
+		while IFS= read -r line; do
+			case $line in
+				"$HOME") line='~' ;;
+				"$HOME"/*) line="~${line#"$HOME"}" ;;
+			esac
+			printf '%s\n' "$line"
+		done <<<"$out"
+	else
+		printf '%s\n' "$out"
+	fi
+	return $rc
 }
 
 mkcd () {
