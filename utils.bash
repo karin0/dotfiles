@@ -8,7 +8,8 @@ add() {
   if [ -d "$dst" ]; then
     dst="$dst/$(basename "$src")"
   fi
-  if [ -e "$dst" ]; then
+  # -e follows a link, so it misses one whose target is gone.
+  if [ -e "$dst" ] || [ -L "$dst" ]; then
     if [ "$dst" -ef "$src" ]; then
       echo "$dst is already installed."
       return
