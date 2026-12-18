@@ -21,7 +21,3 @@ fi
 
 . "$HERE"/aliases.sh
 . "$HERE"/opt.sh
-
-if [ -f ~/dotsecrets/zsh/common.sh ]; then
-  . ~/dotsecrets/zsh/common.sh
-fi
